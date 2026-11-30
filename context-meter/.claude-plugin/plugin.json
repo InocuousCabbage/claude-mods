@@ -1,0 +1,28 @@
+{
+  "name": "context-meter",
+  "version": "0.4.0",
+  "description": "A context meter above the prompt, with a one-key handoff to a fresh session that also starts the skills that learn from it",
+  "author": { "name": "Ben Joslin" },
+  "dependencies": ["learning-loop"],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "threshold": {
+      "type": "number",
+      "title": "Handoff threshold (%)",
+      "description": "Context fill, as a percent of the window, at which the meter turns red and suggests a handoff. The amber zone starts 10 points below it.",
+      "default": 50
+    },
+    "learnSkills": {
+      "type": "string",
+      "title": "Skills to run after each handoff",
+      "description": "Separated by commas. Before the clear, a background fork of the conversation runs each of them over it. A skill that is not installed is skipped. A skill from the learning-loop plugin can be named without its prefix. Leave it empty to run none.",
+      "default": "skillhub-log"
+    },
+    "dreamEvery": {
+      "type": "number",
+      "title": "Dream every N handoffs",
+      "description": "Handoffs from every session on this machine, in any folder, add to one count. Every this many, the dream skill runs in the background, one agent per project with something new since its last dream. 0 turns it off.",
+      "default": 5
+    }
+  }
+}

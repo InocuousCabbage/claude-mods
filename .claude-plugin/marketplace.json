@@ -1,0 +1,10 @@
+{
+  "name": "claude-mods",
+  "owner": { "name": "Ben Joslin" },
+  "description": "context-meter and agent-dock: a context meter with one-key handoff, and a sidebar of every running session with a worktree guard; plus learning-loop, which context-meter uses to learn from each session",
+  "plugins": [
+    { "name": "context-meter", "source": "./context-meter", "description": "A context meter above the prompt, with a one-key handoff to a fresh session" },
+    { "name": "agent-dock", "source": "./agent-dock", "description": "A sidebar of every running Claude Code session, and a worktree guard for shared repos" },
+    { "name": "learning-loop", "source": { "source": "github", "repo": "InocuousCabbage/learning-loop" }, "description": "Learn from each session: log corrections against skills, write lessons, consolidate memory" }
+  ]
+}

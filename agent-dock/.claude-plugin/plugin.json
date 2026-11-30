@@ -1,0 +1,16 @@
+{
+  "name": "agent-dock",
+  "version": "0.1.1",
+  "description": "A sidebar of every running Claude Code session, and a guard that keeps a second session out of a working copy another one owns",
+  "author": { "name": "Ben Joslin" },
+  "types": "./types/index.d.ts",
+  "dependencies": ["context-meter"],
+  "userConfig": {
+    "monthlyBudget": {
+      "type": "number",
+      "title": "Monthly extra-usage budget ($)",
+      "description": "The dock's spend line measures this month's extra usage against it: the list-price cost of what sessions on this machine spend while the 5-hour or the weekly limit is full. 0 hides the meter.",
+      "default": 1000
+    }
+  }
+}
